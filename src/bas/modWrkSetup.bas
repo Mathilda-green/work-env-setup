@@ -25,29 +25,25 @@ Private Const CLR_OVER_FONT    As Long = &H1C1CB9    ' RGB(185, 28, 28)
 Private Const CLR_TODAY_BG     As Long = &HC7F3FE    ' RGB(254, 243, 199)
 
 ' ==============================================================================
-' subInitialSetup から呼び出すメイン処理（ポップアップなし）
+' subInitialSetup から呼び出すメイン処理（引数なし・ポップアップなし）
 ' ==============================================================================
-Public Sub subGenerateWorkFile(Optional ByVal closeAfterSave As Boolean = True)
-    Dim wb            As Workbook
-    Dim importedCount As Long
-    Dim prevScreen    As Boolean
-    Dim prevAlerts    As Boolean
-    Dim prevEvents    As Boolean
-    Dim prevCalc      As XlCalculation
-    Dim errNum        As Long
-    Dim errDesc       As String
+Public Sub subGenerateWorkFile()
+    Dim wb         As Workbook
+    Dim prevScreen As Boolean
+    Dim prevAlerts As Boolean
+    Dim prevEvents As Boolean
+    Dim errNum     As Long
+    Dim errDesc    As String
 
     prevScreen = Application.ScreenUpdating
     prevAlerts = Application.DisplayAlerts
     prevEvents = Application.EnableEvents
-    prevCalc = Application.Calculation
 
-'    On Error GoTo ErrHandler
+    On Error GoTo ErrHandler
 
     Application.ScreenUpdating = False
     Application.DisplayAlerts = False
     Application.EnableEvents = False
-    Application.Calculation = xlCalculationManual
 
     EnsureFolderPath GetParentFolder(WORK_FILE_PATH)
 
@@ -65,31 +61,24 @@ Public Sub subGenerateWorkFile(Optional ByVal closeAfterSave As Boolean = True)
     BuildGlossarySheet wb.Worksheets("Glossary")
     BuildArchiveSheet wb.Worksheets("_Archive")
 
-    ' 3. workファイルに必要な .bas を既存関数 ImportBas で一括インポート
-    importedCount = ImportBas(wb, WORK_BAS_DIR, "*Wrk*.bas", "WrkSetup")
+    ' 3. work.xlsm に必要な .bas を既存関数 ImportBas でインポート
+    Call ImportBas(wb, WORK_BAS_DIR, "modWrkCore.bas")
+    Call ImportBas(wb, WORK_BAS_DIR, "modWrkActions.bas")
 
-    ' 4. ThisWorkbook / 各シートへ軽量イベントコードを注入（Worksheet_Change不使用）
-    InjectWorkbookAndSheetEvents wb
-    
-    ' 5. 初期表示シートを Task にして保存（ここでブック名を work.xlsm に確定）
+    ' 4. 初期表示シートを Task にして保存（ブック名を work.xlsm に確定）
     wb.Worksheets("Task").Activate
     wb.Worksheets("Task").Range("B1").Select
+    wb.SaveAs Filename:=WORK_FILE_PATH, FileFormat:=xlOpenXMLWorkbookMacroEnabled
 
-    Application.Calculation = xlCalculationAutomatic
-    wb.SaveAs fileName:=WORK_FILE_PATH, FileFormat:=xlOpenXMLWorkbookMacroEnabled
-
-    ' 6. ブック名確定後に自ブック(work.xlsm)のマクロを明示的にボタンへ紐づけて再保存
+    ' 5. ブック名確定後に軽量イベント注入＆自ブックのボタン紐づけを行って再保存
+    InjectWorkbookAndSheetEvents wb
     BindWorkButtonMacros wb
     wb.Save
+    wb.Close SaveChanges:=False
 
-    If closeAfterSave Then
-        wb.Close SaveChanges:=False
-    End If
-    
     Application.ScreenUpdating = prevScreen
     Application.DisplayAlerts = prevAlerts
     Application.EnableEvents = prevEvents
-    Application.Calculation = prevCalc
     Exit Sub
 
 ErrHandler:
@@ -99,9 +88,8 @@ ErrHandler:
     Application.ScreenUpdating = prevScreen
     Application.DisplayAlerts = prevAlerts
     Application.EnableEvents = prevEvents
-    Application.Calculation = prevCalc
 
-    Err.Raise errNum, "modWrkSetup.subGenerateWorkFile", errDesc
+    Err.Raise errNum, "modWrkSetup.SetupWorkBook", errDesc
 End Sub
 
 ' ==============================================================================
@@ -116,7 +104,7 @@ Private Sub PrepareWorksheets(ByVal wb As Workbook)
 
     wb.Worksheets(1).Name = sheetNames(0)
     For i = 1 To UBound(sheetNames)
-        Set ws = wb.Worksheets.Add(After:=wb.Worksheets(wb.Worksheets.count))
+        Set ws = wb.Worksheets.Add(After:=wb.Worksheets(wb.Worksheets.Count))
         ws.Name = sheetNames(i)
     Next i
 
@@ -178,7 +166,7 @@ Private Sub CreateMasterListTable( _
     lo.TableStyle = "TableStyleMedium14"
 End Sub
 
-'==============================================================================
+' ==============================================================================
 ' Func シート構築
 ' ==============================================================================
 Private Sub BuildFuncSheet(ByVal ws As Worksheet)
@@ -193,8 +181,8 @@ Private Sub BuildFuncSheet(ByVal ws As Worksheet)
     ws.Range("C1").Value = "機能IDダブルクリックでフォルダ起動 / 未作成時はVBAで単一作成"
     ws.Range("C1").Font.Color = RGB(75, 85, 99)
 
-    AddFormButton ws, ws.Range("E1"), "btnFuncSearch", "検索実行", "modWrkActions.RunActiveSheetSearch"
-    AddFormButton ws, ws.Range("G1"), "btnFuncAdd", "+ 機能追加", "modWrkActions.AddNewFunc"
+    AddFormButton ws, ws.Range("E1"), "btnFuncSearch", "検索実行"
+    AddFormButton ws, ws.Range("G1"), "btnFuncAdd", "+ 機能追加"
 
     headers = Array("機能ID", "機能名", "WRICEF", "フェーズ", "設計書URL", "ローカルパス", "関係者", "_SearchKey")
     For i = LBound(headers) To UBound(headers)
@@ -208,7 +196,6 @@ Private Sub BuildFuncSheet(ByVal ws As Worksheet)
     ws.Cells(3, 5).Value = ""
     ws.Cells(3, 7).Value = "チーム共通"
 
-    ' 先にテーブルを作成・命名してから構造化参照の数式を設定する
     Set lo = ws.ListObjects.Add(xlSrcRange, ws.Range("A2:H3"), , xlYes)
     lo.Name = "tblFunc"
     lo.TableStyle = "TableStyleMedium14"
@@ -264,11 +251,11 @@ Private Sub BuildTaskSheet(ByVal ws As Worksheet)
 
     ws.Range("I2").Font.Color = RGB(75, 85, 99)
 
-    AddFormButton ws, ws.Range("I1"), "btnTaskAdd", "+ タスク追加", "modWrkActions.AddNewTask"
-    AddFormButton ws, ws.Range("J1"), "btnTaskSearch", "検索実行", "modWrkActions.RunActiveSheetSearch"
-    AddFormButton ws, ws.Range("K1"), "btnTaskDone", "完了トグル", "modWrkActions.ToggleTaskDone"
-    AddFormButton ws, ws.Range("J2"), "btnTaskHideDone", "完了表示切替", "modWrkActions.ToggleHideDoneTasks"
-    AddFormButton ws, ws.Range("K2"), "btnTaskReset", "フィルタ解除", "modWrkActions.ResetTaskFilters"
+    AddFormButton ws, ws.Range("I1"), "btnTaskAdd", "+ タスク追加"
+    AddFormButton ws, ws.Range("J1"), "btnTaskSearch", "検索実行"
+    AddFormButton ws, ws.Range("K1"), "btnTaskDone", "完了トグル"
+    AddFormButton ws, ws.Range("J2"), "btnTaskHideDone", "完了表示切替"
+    AddFormButton ws, ws.Range("K2"), "btnTaskReset", "フィルタ解除"
 
     headers = Array("ID", "ステータス", "ボール", "機能ID", "区分", "タスク内容", "期限", "優先", "次アクション / メモ", "登録日", "完了日", "_SearchKey")
     For i = LBound(headers) To UBound(headers)
@@ -287,7 +274,6 @@ Private Sub BuildTaskSheet(ByVal ws As Worksheet)
     ws.Cells(4, 10).Value = Date
     ws.Cells(4, 11).Value = ""
 
-    ' 先にテーブルを作成・命名してから構造化参照の数式を設定する
     Set lo = ws.ListObjects.Add(xlSrcRange, ws.Range("A3:L4"), , xlYes)
     lo.Name = "tblTask"
     lo.TableStyle = "TableStyleMedium14"
@@ -373,8 +359,8 @@ Private Sub BuildMemoSheet(ByVal ws As Worksheet)
 
     ws.Range("E1").Font.Color = RGB(75, 85, 99)
 
-    AddFormButton ws, ws.Range("F1"), "btnMemoAdd", "+ メモ追加", "modWrkActions.AddNewMemo"
-    AddFormButton ws, ws.Range("G1"), "btnMemoSearch", "検索実行", "modWrkActions.RunActiveSheetSearch"
+    AddFormButton ws, ws.Range("F1"), "btnMemoAdd", "+ メモ追加"
+    AddFormButton ws, ws.Range("G1"), "btnMemoSearch", "検索実行"
 
     headers = Array("日時", "機能ID", "タグ", "タイトル", "内容", "整理済", "_SearchKey")
     For i = LBound(headers) To UBound(headers)
@@ -388,7 +374,6 @@ Private Sub BuildMemoSheet(ByVal ws As Worksheet)
     ws.Cells(3, 5).Value = "Ctrl+Shift+M: メモ追加 / Ctrl+Shift+T: タスク追加 / Ctrl+Shift+D: 完了トグル / Ctrl+Shift+F: 検索実行"
     ws.Cells(3, 6).Value = ""
 
-    ' 先にテーブルを作成・命名してから構造化参照の数式を設定する
     Set lo = ws.ListObjects.Add(xlSrcRange, ws.Range("A2:G3"), , xlYes)
     lo.Name = "tblMemo"
     lo.TableStyle = "TableStyleMedium14"
@@ -418,7 +403,7 @@ Private Sub BuildScratchSheet(ByVal ws As Worksheet)
     ws.Range("B1").Font.Bold = True
     ws.Range("B1").Font.Color = CLR_ME_FONT
 
-    AddFormButton ws, ws.Range("AA1:AF1"), "btnClearScratch", "シート初期化", "modWrkActions.ClearScratchSheet"
+    AddFormButton ws, ws.Range("AA1:AF1"), "btnClearScratch", "シート初期化"
     ApplyFreezePanes ws, "A2"
 End Sub
 
@@ -438,8 +423,8 @@ Private Sub BuildGlossarySheet(ByVal ws As Worksheet)
     ApplyListValidation ws.Range("C1"), "=INDIRECT(""tblGlossaryCat[用語区分]"")"
     ws.Range("D1").Font.Color = RGB(75, 85, 99)
 
-    AddFormButton ws, ws.Range("E1"), "btnGlSearch", "検索実行", "modWrkActions.RunActiveSheetSearch"
-    AddFormButton ws, ws.Range("F1"), "btnGlAdd", "+ 用語追加", "modWrkActions.AddNewGlossary"
+    AddFormButton ws, ws.Range("E1"), "btnGlSearch", "検索実行"
+    AddFormButton ws, ws.Range("F1"), "btnGlAdd", "+ 用語追加"
 
     headers = Array("用語", "読み / 英語・技術名", "区分", "モジュール", "説明", "補足 / 参照元", "_SearchKey")
     For i = LBound(headers) To UBound(headers)
@@ -453,15 +438,13 @@ Private Sub BuildGlossarySheet(ByVal ws As Worksheet)
     ws.Cells(3, 5).Value = "会計伝票ヘッダテーブル。会社コード(BUKRS)・伝票番号(BELNR)・会計年度(GJAHR)が主キー。"
     ws.Cells(3, 6).Value = "SAP標準"
 
-    ' 先にテーブルを作成・命名してから構造化参照の数式を設定する
     Set lo = ws.ListObjects.Add(xlSrcRange, ws.Range("A2:G3"), , xlYes)
     lo.Name = "tblGlossary"
     lo.TableStyle = "TableStyleMedium14"
+    lo.ListColumns("説明").DataBodyRange.WrapText = True
 
     lo.ListColumns("_SearchKey").DataBodyRange.Formula = "=[@用語]&"" ""&[@[読み / 英語・技術名]]&"" ""&[@区分]&"" ""&[@モジュール]&"" ""&[@説明]&"" ""&[@[補足 / 参照元]]"
     ws.Range("D1").Formula = "=""一致: ""&SUBTOTAL(3,tblGlossary[用語])&""件"""
-
-    lo.ListColumns("説明").DataBodyRange.WrapText = True
 
     ApplyListValidation lo.ListColumns("区分").DataBodyRange, "=INDIRECT(""tblGlossaryCat[用語区分]"")"
     ApplyListValidation lo.ListColumns("モジュール").DataBodyRange, "=INDIRECT(""tblModule[モジュール]"")"
@@ -489,7 +472,7 @@ Private Sub BuildArchiveSheet(ByVal ws As Worksheet)
 End Sub
 
 ' ==============================================================================
-' ThisWorkbook / 各シートへの軽量イベントコード注入（Worksheet_Change不使用）
+' ThisWorkbook / 各シートへの軽量イベントコード注入（COM実行対応・CodeName非依存）
 ' ==============================================================================
 Private Sub InjectWorkbookAndSheetEvents(ByVal wb As Workbook)
     Dim codeWb       As String
@@ -526,18 +509,79 @@ Private Sub InjectWorkbookAndSheetEvents(ByVal wb As Workbook)
                "    modWrkCore.HandleFuncDoubleClick Me, Target, Cancel" & vbCrLf & _
                "End Sub"
 
-    ReplaceCodeModule wb.VBProject.VBComponents(wb.CodeName).CodeModule, codeWb
-    ReplaceCodeModule wb.VBProject.VBComponents(wb.Worksheets("Task").CodeName).CodeModule, codeTask
-    ReplaceCodeModule wb.VBProject.VBComponents(wb.Worksheets("Memo").CodeName).CodeModule, codeMemo
-    ReplaceCodeModule wb.VBProject.VBComponents(wb.Worksheets("Glossary").CodeName).CodeModule, codeGlossary
-    ReplaceCodeModule wb.VBProject.VBComponents(wb.Worksheets("Func").CodeName).CodeModule, codeFunc
+    ReplaceDocCodeModule wb, wb.Name, codeWb, True
+    ReplaceDocCodeModule wb, "Task", codeTask, False
+    ReplaceDocCodeModule wb, "Memo", codeMemo, False
+    ReplaceDocCodeModule wb, "Glossary", codeGlossary, False
+    ReplaceDocCodeModule wb, "Func", codeFunc, False
 End Sub
 
-Private Sub ReplaceCodeModule(ByVal cm As Object, ByVal codeText As String)
+Private Sub ReplaceDocCodeModule( _
+    ByVal wb As Workbook, _
+    ByVal targetName As String, _
+    ByVal codeText As String, _
+    ByVal isWorkbook As Boolean)
+
+    Dim vbComp As Object
+    Dim cm     As Object
+
+    For Each vbComp In wb.VBProject.VBComponents
+        If vbComp.Type = 100 Then ' vbext_ct_Document
+            If isWorkbook Then
+                If vbComp.Name = "ThisWorkbook" Then
+                    Set cm = vbComp.CodeModule
+                    Exit For
+                End If
+            Else
+                If CStr(vbComp.Properties("Name").Value) = targetName Then
+                    Set cm = vbComp.CodeModule
+                    Exit For
+                End If
+            End If
+        End If
+    Next vbComp
+
+    If cm Is Nothing Then Exit Sub
     If cm.CountOfLines > 0 Then
         cm.DeleteLines 1, cm.CountOfLines
     End If
     cm.AddFromString codeText
+End Sub
+
+' ==============================================================================
+' ブック名確定後に全ボタンの OnAction を自ブック(work.xlsm)へ明示紐づけ
+' ==============================================================================
+Private Sub BindWorkButtonMacros(ByVal wb As Workbook)
+    Dim prefix As String
+
+    prefix = "'" & wb.Name & "'!"
+
+    With wb.Worksheets("Task")
+        .Buttons("btnTaskAdd").OnAction = prefix & "modWrkActions.AddNewTask"
+        .Buttons("btnTaskSearch").OnAction = prefix & "modWrkActions.RunActiveSheetSearch"
+        .Buttons("btnTaskDone").OnAction = prefix & "modWrkActions.ToggleTaskDone"
+        .Buttons("btnTaskHideDone").OnAction = prefix & "modWrkActions.ToggleHideDoneTasks"
+        .Buttons("btnTaskReset").OnAction = prefix & "modWrkActions.ResetTaskFilters"
+    End With
+
+    With wb.Worksheets("Memo")
+        .Buttons("btnMemoAdd").OnAction = prefix & "modWrkActions.AddNewMemo"
+        .Buttons("btnMemoSearch").OnAction = prefix & "modWrkActions.RunActiveSheetSearch"
+    End With
+
+    With wb.Worksheets("Scratch")
+        .Buttons("btnClearScratch").OnAction = prefix & "modWrkActions.ClearScratchSheet"
+    End With
+
+    With wb.Worksheets("Glossary")
+        .Buttons("btnGlSearch").OnAction = prefix & "modWrkActions.RunActiveSheetSearch"
+        .Buttons("btnGlAdd").OnAction = prefix & "modWrkActions.AddNewGlossary"
+    End With
+
+    With wb.Worksheets("Func")
+        .Buttons("btnFuncSearch").OnAction = prefix & "modWrkActions.RunActiveSheetSearch"
+        .Buttons("btnFuncAdd").OnAction = prefix & "modWrkActions.AddNewFunc"
+    End With
 End Sub
 
 ' ==============================================================================
@@ -582,15 +626,13 @@ Private Sub AddFormButton( _
     ByVal ws As Worksheet, _
     ByVal anchorRng As Range, _
     ByVal btnName As String, _
-    ByVal captionText As String, _
-    ByVal macroName As String)
+    ByVal captionText As String)
 
-    Dim btn As Button
+    Dim btn As Object
 
     Set btn = ws.Buttons.Add(anchorRng.Left + 2, anchorRng.Top + 2, anchorRng.Width - 4, anchorRng.Height - 4)
     btn.Name = btnName
     btn.Caption = captionText
-    btn.OnAction = macroName
     btn.Font.Name = DEFAULT_FONT
     btn.Font.Size = 9
 End Sub
