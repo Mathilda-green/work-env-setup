@@ -1257,7 +1257,7 @@ Option Explicit
 '*****************************************************************************************
 
 Private Const SHEET_NAME As String = "CustomMenu"
-Private Const START_ROW As Long = 2
+Private Const START_ROW As Long = 3
 Private Const CUSTOM_TAG As String = "CUSTOM_MENU"
 
 ' 列定義
