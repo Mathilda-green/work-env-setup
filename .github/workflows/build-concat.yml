@@ -1,0 +1,90 @@
+name: Build Concatenated Files
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - '.github/workflows/build-concat.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  concat:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: リポジトリを取得 (Checkout)
+        uses: actions/checkout@v4
+
+      - name: 単一ファイルを連結して dist/ に出力
+        shell: python
+        run: |
+          from pathlib import Path
+
+          # (入力フォルダ, 出力ファイル, 対象拡張子, 除外ファイル名)
+          TARGETS = [
+              ("src/bas", "dist/bas_concatenate.txt", {".bas", ".cls"}, set()),
+              ("src/ps1", "dist/ps1_concatenate.txt", {".ps1"}, {"InitialSetup.ps1"}),
+              ("src/tsv", "dist/tsv_concatenate.txt", {".tsv"}, set()),
+          ]
+
+          def read_text_auto(path: Path) -> str:
+              raw = path.read_bytes()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  return raw[3:].decode("utf-8")
+              try:
+                  return raw.decode("utf-8")
+              except UnicodeDecodeError:
+                  return raw.decode("cp932")
+
+          for src_dir, out_file, exts, excludes in TARGETS:
+              src_path = Path(src_dir)
+              if not src_path.exists():
+                  print(f"[SKIP] フォルダが存在しません: {src_dir}")
+                  continue
+
+              files = sorted(
+                  [
+                      f for f in src_path.iterdir()
+                      if f.is_file()
+                      and f.suffix.lower() in exts
+                      and f.name not in excludes
+                  ],
+                  key=lambda p: p.name.lower(),
+              )
+
+              lines = []
+              for f in files:
+                  text = read_text_auto(f)
+                  normalized = (
+                      text.replace("\r\n", "\n")
+                          .replace("\r", "\n")
+                          .rstrip("\n")
+                          .replace("\n", "\r\n")
+                  )
+                  lines.append(f"<<<FILE:{f.name}>>>")
+                  if normalized:
+                      lines.append(normalized)
+                  print(f"  [連結] {src_dir}/{f.name}")
+
+              out_path = Path(out_file)
+              out_path.parent.mkdir(parents=True, exist_ok=True)
+              content = "\r\n".join(lines) + ("\r\n" if lines else "")
+              out_path.write_bytes(content.encode("utf-8"))
+              print(f"出力完了 ({len(files)} 件): {out_file}")
+
+      - name: 生成した連結ファイルを自動コミット＆プッシュ
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/
+          if git diff --cached --quiet; then
+            echo "変更がないためコミットをスキップします。"
+            exit 0
+          fi
+          git commit -m "chore: 連結テキストを自動更新"
+          git push
