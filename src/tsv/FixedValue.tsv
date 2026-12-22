@@ -1,0 +1,37 @@
+Folder	Main			C:\work\tools\				パス：メインファイル格納先
+File	Main			work.xlsm				ファイル：メインファイル
+Folder	Memo			C:\work\tools\memo\				パス：メモファイル格納先
+File	Memo			memo_yyyyMMdd_HHmmss.xlsx				ファイル：メモファイル
+Folder	Config			C:\work\_config\excel\				パス：configファイル格納先
+File	Config			configuration.xlsm				ファイル：configファイル
+Config	Sheet	FixedValue		FixedValue				シート名：固定値管理シート
+Config	Sheet	CustomMenu		CustomMenu				シート名：カスタムメニュー(セル、シート)
+Config	Sheet	OnKey		OnKey				シート名：ホットキー割当
+Config	Sheet	exportedUI		exportedUI				シート名：exportedUIシート
+exportedUI	ToPath			C:\work\_config\excel\expui\				exportedUIファイルの格納先
+exportedUI	Name			xlsxCustom_				exportedUIファイル名の接頭辞
+Password	Key			SAP				パスワード：「パスワード取得」の対象指定(キー2)
+Password	SAP			SAPPASS				パスワード：SAP Logon用
+Password	Login			LOGONPASS				パスワード：Windows ログイン用
+CurOpe	X			800	1100			カーソル操作：X座標(奇数回、偶数回)
+CurOpe	Y			450	450			カーソル操作：Y座標(奇数回、偶数回)
+CurOpe	Time			00:05:00				カーソル操作：インターバル
+CurOpe	Count			60	tmp	1	2	カーソル操作：回数 (保管場所(Sheet,Row,Column))
+Bookmark	1			C:\work\tools\memo	メモファイル	Folder		ブックマーク(リンク,表示名)：メモファイル格納先
+Bookmark	2			C:\work\tools\作業.xlsx	作業.xlsx	File		ブックマーク(リンク,表示名)：メインファイル
+Bookmark	3			C:\work\tools\tdmk\ExcelTestDataGenerator_v1.1.xlsm	テストデータメーカー	File		ブックマーク(リンク,表示名)：テストデータメーカー
+Bookmark	4							ブックマーク(リンク,表示名)：
+Bookmark	5							ブックマーク(リンク,表示名)：
+Bookmark	6							ブックマーク(リンク,表示名)：
+Bookmark	7							ブックマーク(リンク,表示名)：
+Bookmark	8							ブックマーク(リンク,表示名)：
+Bookmark	9							ブックマーク(リンク,表示名)：
+Bookmark	10							ブックマーク(リンク,表示名)：
+Config	Header	FixedValue		キー1;キー2;キー3;キー4;値1;値2;値3;値4;内容説明/備考	4			Configヘッダ、キー数：固定値
+Config	Header	CustomMenu		Type;Group;Category;Caption;Code;FaceId;OnAction;BeginGroup	4			Configヘッダ、キー数：カスタムメニュー
+Config	Header	OnKey		Ctrl ^;Shift +;Alt %;Key;OnAction;備考	4			Configヘッダ、キー数：ホットキー
+Config	Header	exportedUI		Type;id;label;imageMso;onAction;keytip;screentip;supertip;showLabel;showImage;size;autoScale	3			Configヘッダ、キー数：exportedUI
+Config	Checkbox	FixedValue						
+Config	Checkbox	CustomMenu		8				
+Config	Checkbox	OnKey		1;2;3				
+Config	Checkbox	exportedUI		9;10;12				

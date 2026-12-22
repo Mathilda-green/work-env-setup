@@ -1,0 +1,50 @@
+Cell		button	A1揃え	A	6128	subSetA1	False
+Cell		button	テキストコピー	C	6346	subCopyInSelection	False
+Cell		button	格納先取得	L	1402	subGetLink	False
+Cell		button	図形内検索	F	140	subSearchInObject	False
+Cell		button	パスワード取得	W	519	subGetPassword	False
+Cell	Cell	popup	セル整理	1			True
+Cell	Cell	button	文字列変換	1	14848	subChangeString	False
+Cell	Cell	button	表作成	M	8	subChangeMatrix	False
+Cell	Cell	button	列幅自動調整	G	1646	subColumnAutoFit	False
+Cell	Cell	button	行挿入	E	295	subRowInsert	False
+Cell	Cell	button	行削除	D	292	subRowDelete	False
+Cell	Cell	button	方眼紙	H	300	subMakeHoganshi	False
+Cell	Cell	button	通常範囲コピー	C	993	subCopyNormalSelect	False
+Cell	Cell	button	空白セルを含む行削除	B	2055	subDelRowWithBlank	False
+Cell	Paste	popup	オプション貼付	2			False
+Cell	Paste	button	50%	1	2120	subPasteSize50per	False
+Cell	Paste	button	75%	2	2121	subPasteSize75per	False
+Cell	Paste	button	50%+枠線	3	2120	subPasteSize50perWithOutline	False
+Cell	Paste	button	75%+枠線	4	2121	subPasteSize75perWithOutline	False
+Cell	Shape	popup	図形挿入	3			False
+Cell	Shape	button	赤四角	1	228	subAddObjSquRed	False
+Cell	Shape	button	緑四角	2	13496	subAddObjSquGreen	False
+Cell	Shape	button	青ふき出し	3	9584	subAddObjBalBlue	False
+Cell	Shape	button	緑ふき出し	4	9585	subAddObjBalGreen	False
+Cell	Shape	button	赤ふき出し	5	9586	subAddObjBalRed	False
+Cell	Shape	button	カギ線矢印	6	2642	subAddObjectArrow1	False
+Cell	Shape	button	直線矢印	7	2640	subAddObjectArrow2	False
+Cell	Shape	button	自由矢印	8	2644	subAddObjectArrow3	False
+Cell	Shape	button	メモ	N	1250	subAddObjMemo	True
+Cell	Tool	popup	ツール	4			True
+Cell	Tool	button	ブックマーク	B	176	subBtnBookmark	False
+Cell	Tool	button	カーソル矢印固定	C	124	subChangeCursorShape	False
+Ply	CsvExp	popup	CSVエクスポート	1			False
+Ply	CsvExp	button	UTF-8	1	3	subExportCsvUtf8	False
+Ply	CsvExp	button	UTF-8(BOMあり)	2	3	subExportCsvUtf8Bom	False
+Ply	CsvExp	button	SJIS	3	3	subExportCsvSjis	False
+Ply	TsvExp	popup	TSVエクスポート	2			False
+Ply	TsvExp	button	UTF-8	1	3	subExportTsvUtf8	False
+Ply	TsvExp	button	UTF-8(BOMあり)	2	3	subExportTsvUtf8Bom	False
+Ply	TsvExp	button	SJIS	3	3	subExportTsvSjis	False
+Ply		button	シート名一括置換	R	313	subSheetRenameBatch	True
+Ply		button	非表示シート全再表示	U	440	subSheetUnhideAll	False
+Ply		button	VeryHidden化	V	225	subSheetSetVeryHidden	False
+Ply		button	選択以外を非表示	O	358	subSheetHideOthers	False
+Ply		button	タブ色クリア	C	47	subSheetClearTabColor	False
+Ply		button	シート名コピー	N	19	subSheetCopyName	False
+Ply		button	値貼り付けシート作成	K	370	subSheetCopyAsValues	True
+Ply		button	選択2シート差分比較	D	2056	subSheetDiffSelected	False
+Ply		button	新規ブックへ切り出し	X	18	subSheetExportToNewBook	True
+Ply		button	バックアップ退避	B	1085	subSheetCopyBackup	True

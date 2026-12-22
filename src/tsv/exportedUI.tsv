@@ -1,0 +1,42 @@
+qat	subSetA1_qat	A1揃え	SourceControlCheckIn	subSetA1	A1	A1揃え	全シートをA1セルに移動・拡大率100%に揃えます。&#10;(非表示シートを除く)				
+qat	subGetPassword_qat	パスワード取得	AdpPrimaryKey	subGetPassword	PW	パスワード取得					
+tab	grpInFileOpe	ファイル操作	LayoutMenu								False
+tab	SetA1	A1揃え	SourceControlCheckIn	subSetA1	A	A1揃え	全シートをA1セルに移動・拡大率100%に揃えます。&#10;(非表示シートを除く)	True	True	large	
+tab	SearchInObj	図形内検索	FileViewDigitalSignatures	subSearchInObject	F	図形内検索		True	True	large	
+tab	ShtCopyBk	シート バックアップ	AdpStoredProcedureQuerySelect	subSheetCopyBackup	SB	シートバックアップ	アクティブシートをタイムスタンプ付与してコピー	True	True	large	
+tab	grpCellEdit	セル編集	LayoutMenu								False
+tab	Hoganshi	方眼紙	ShowGrid	subMakeHoganshi	H	方眼紙		True	True	large	
+tab	Matrix	表作成	AccessFormDatasheet	subChangeMatrix	MA	表作成		True	True	large	
+tab	DrawOuterBorder	灰外枠線	ActiveXButton	subDrawOuterBorder	DO	灰色外枠線	灰色の枠線のみを引く(既存の罫線は削除)	True	True	large	
+tab	ChangeString	数値→文字列	CalculatedNumber	subChangeString	S	数値→文字列変換		True	True	normal	
+tab	CopyNormal	方眼紙→範囲	PasteNoBorders	subCopyNormalSelect	N	方眼紙→範囲コピー		True	True	normal	
+tab	DelRowWithBlank	空白行削除	WordCloseParaBelow	subDelRowWithBlank	DB	空白セルを含む行を削除		True	True	normal	
+tab	grpBookOpe	ブック操作	NewLocalNotebook								False
+tab	FileRename	ファイル名変更	TableBorderPenColorPicker	subFileRename	RN	ファイル名変更	ファイル名・移動を行う(F12)&#10;元ファイルはoldフォルダに移動する	True	True	large	
+tab	FileBackup	ファイル バックアップ	NewWorkspaceFromArchive	subFileBackup	FB	ファイルバックアップ	oldファイルに退避させ、タイムスタンプを付与(更新日付)	True	True	large	
+tab	OpenLink	格納先オープン	FolderPanePreviewFolder	subOpenLink		格納先オープン	格納先をエクスプローラーで開く&#10;パスをクリップボードにセット	True	True	normal	
+tab	GetLink	格納先取得	FileClose	subGetLink	GL	格納先取得	格納先のパスをクリップボードにセット	True	True	normal	
+tab	GetName	ファイル名取得	NameCreateFromSelection	subGetFileName	GF	ファイル名取得	ファイル名をクリップボードにセット	True	True	normal	
+tab	grpBookOth	他ブック	NewLocalNotebook								False
+tab	MemoOpen	メモファイル作成	AssignmentNotes	subMemoOpen	MM	メモファイル作成		True	True	large	
+tab	ConvMdToHogan	md→Excel	MeetingsToolAppointmentNotes	subConvMdToHogan	md	md→Excel変換	mdファイルをExcel方眼紙形式の新規シートに転記する。	True	True	large	
+tab	BtnBookmark	ブックマーク	BibliographyGallery	subBtnBookmark	bm	ブックマーク	ブックマークに登録したフォルダ/フォイルを開く。	True	True	large	
+tab	grpShapeInsert	図形挿入	NavPaneThumbnailView								False
+tab	AddObjBalBlue	青吹き出し	AppointmentColor2	subAddObjBalBlue	BB	青吹き出し		True	True	normal	
+tab	AddObjBalGreen	緑吹き出し	AppointmentColor3	subAddObjBalGreen	BG	緑吹き出し		True	True	normal	
+tab	AddObjBalRed	赤吹き出し	AppointmentColor1	subAddObjBalRed	BR	赤吹き出し		True	True	normal	
+tab	AddObjSquRed	赤四角	XDDataValidation	subAddObjSquRed	SR	赤四角		True	True	normal	
+tab	AddObjMemo	メモ	FrontPageToggleBookmark	subAddObjMemo	SM	メモ		True	True	normal	
+tab	AddFreeArrow	自由矢印	JotInsertElbowLineSingleArrow	subAddFreeArrow	FA	自由矢印		True	True	normal	
+tab	ChangeBalColor	吹出 色変更	SmartArtGraphicsShapesGiveFeedback	subChangeBalColor	CB	吹き出し色変更	青→赤→緑の順に色を変える	True	True	normal	
+tab	ConectArrowBtShps	カギ線コネクト	VisioAngledConnector	subConectArrowBtShps	CA	カギ線コネクト	選択した2つの図形をカギ線コネクトで繋げる	True	True	normal	
+tab	grpShapeEdit	図形編集	NavPaneThumbnailVi								False
+tab	SetOutline	枠線付与	SlidesPerPage1Slide	subSetOutline	OL	枠線付与	選択中の図形に枠線を付与する	True	True	normal	
+tab	AddNumToShapes	数値一括加算	NumberStyleGallery	subAddNumToShapes	AN	図形内数値一括加算	選択した図形の数値を指定数分だけ加算する	True	True	normal	
+tab	CopyShapeWithIncNum	数値加算複製	CopyAllRules	subCopyShapeWithIncNum	CI	図形内数値加算複製	選択した図形を、図形内数値を加算のうえ複製する	True	True	normal	
+tab	grpOther	その他	MsFormSend								False
+tab	LaunchCP	カーソル操作	AnimationOnClick	subLaunchCP	CO	カーソル操作		True	True	normal	
+tab	ChangeCursorShape	カーソル固定	DrawSelectTool	subChangeCursorShape	CS	カーソル固定	カーソルの形を固定する(再度実行で元に戻す)	True	True	normal	
+tab	SetCustomMenu	右メニュー変換	ComAddInsDialog	subSetCustomMenu	RM	右メニュー変換		True	True	normal	
+tab	Configuration	コンフィグ	FormulaMoreFunctionsMenu	subConfiguration	CF	コンフィグ	管理ファイル開いて、固定値/exportedUI/カスタムメニュー/ホットキーのコンフィグを行う	True	True	normal	
+tab	GetPassword	パスワード取得	AdpPrimaryKey	subGetPassword	PW	パスワード取得		True	True	normal	

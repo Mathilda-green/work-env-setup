@@ -1,0 +1,11 @@
+False	False	False	F1		F1ヘルプ無効
+False	True	False	F2		メモ(標準)無効
+True	False	False	F2		印刷無効
+False	False	False	F11		グラフ作成無効
+True	False	False	E	subEnd	フラッシュフィル無効
+True	True	False	F	subSearchInObject	図形内検索
+True	False	False	M	subMemoOpen	メモファイルを開く
+True	True	False	M	subSetCustomMenu	カスタムメニュー適用
+True	False	False	W	subGetPassword	パスワードをコピー
+True	False	False	L	subGetLink	格納先を取得
+True	True	False	C	subCopyInSelection	テキストコピー
