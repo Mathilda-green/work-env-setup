@@ -1,0 +1,144 @@
+<<<FILE:CustomMenu.tsv>>>
+Cell		button	A1揃え	A	6128	subSetA1	False
+Cell		button	テキストコピー	C	6346	subCopyInSelection	False
+Cell		button	格納先取得	L	1402	subGetLink	False
+Cell		button	図形内検索	F	140	subSearchInObject	False
+Cell		button	パスワード取得	W	519	subGetPassword	False
+Cell	Cell	popup	セル整理	1			True
+Cell	Cell	button	文字列変換	1	14848	subChangeString	False
+Cell	Cell	button	表作成	M	8	subChangeMatrix	False
+Cell	Cell	button	列幅自動調整	G	1646	subColumnAutoFit	False
+Cell	Cell	button	行挿入	E	295	subRowInsert	False
+Cell	Cell	button	行削除	D	292	subRowDelete	False
+Cell	Cell	button	方眼紙	H	300	subMakeHoganshi	False
+Cell	Cell	button	通常範囲コピー	C	993	subCopyNormalSelect	False
+Cell	Cell	button	空白セルを含む行削除	B	2055	subDelRowWithBlank	False
+Cell	Paste	popup	オプション貼付	2			False
+Cell	Paste	button	50%	1	2120	subPasteSize50per	False
+Cell	Paste	button	75%	2	2121	subPasteSize75per	False
+Cell	Paste	button	50%+枠線	3	2120	subPasteSize50perWithOutline	False
+Cell	Paste	button	75%+枠線	4	2121	subPasteSize75perWithOutline	False
+Cell	Shape	popup	図形挿入	3			False
+Cell	Shape	button	赤四角	1	228	subAddObjSquRed	False
+Cell	Shape	button	緑四角	2	13496	subAddObjSquGreen	False
+Cell	Shape	button	青ふき出し	3	9584	subAddObjBalBlue	False
+Cell	Shape	button	緑ふき出し	4	9585	subAddObjBalGreen	False
+Cell	Shape	button	赤ふき出し	5	9586	subAddObjBalRed	False
+Cell	Shape	button	カギ線矢印	6	2642	subAddObjectArrow1	False
+Cell	Shape	button	直線矢印	7	2640	subAddObjectArrow2	False
+Cell	Shape	button	自由矢印	8	2644	subAddObjectArrow3	False
+Cell	Shape	button	メモ	N	1250	subAddObjMemo	True
+Cell	Tool	popup	ツール	4			True
+Cell	Tool	button	ブックマーク	B	176	subBtnBookmark	False
+Cell	Tool	button	カーソル矢印固定	C	124	subChangeCursorShape	False
+Ply	CsvExp	popup	CSVエクスポート	1			False
+Ply	CsvExp	button	UTF-8	1	3	subExportCsvUtf8	False
+Ply	CsvExp	button	UTF-8(BOMあり)	2	3	subExportCsvUtf8Bom	False
+Ply	CsvExp	button	SJIS	3	3	subExportCsvSjis	False
+Ply	TsvExp	popup	TSVエクスポート	2			False
+Ply	TsvExp	button	UTF-8	1	3	subExportTsvUtf8	False
+Ply	TsvExp	button	UTF-8(BOMあり)	2	3	subExportTsvUtf8Bom	False
+Ply	TsvExp	button	SJIS	3	3	subExportTsvSjis	False
+Ply		button	シート名一括置換	R	313	subSheetRenameBatch	True
+Ply		button	非表示シート全再表示	U	440	subSheetUnhideAll	False
+Ply		button	VeryHidden化	V	225	subSheetSetVeryHidden	False
+Ply		button	選択以外を非表示	O	358	subSheetHideOthers	False
+Ply		button	タブ色クリア	C	47	subSheetClearTabColor	False
+Ply		button	シート名コピー	N	19	subSheetCopyName	False
+Ply		button	値貼り付けシート作成	K	370	subSheetCopyAsValues	True
+Ply		button	選択2シート差分比較	D	2056	subSheetDiffSelected	False
+Ply		button	新規ブックへ切り出し	X	18	subSheetExportToNewBook	True
+Ply		button	バックアップ退避	B	1085	subSheetCopyBackup	True
+<<<FILE:exportedUI.tsv>>>
+qat	subSetA1_qat	A1揃え	SourceControlCheckIn	subSetA1	A1	A1揃え	全シートをA1セルに移動・拡大率100%に揃えます。&#10;(非表示シートを除く)				
+qat	subGetPassword_qat	パスワード取得	AdpPrimaryKey	subGetPassword	PW	パスワード取得					
+tab	grpInFileOpe	ファイル操作	LayoutMenu								False
+tab	SetA1	A1揃え	SourceControlCheckIn	subSetA1	A	A1揃え	全シートをA1セルに移動・拡大率100%に揃えます。&#10;(非表示シートを除く)	True	True	large	
+tab	SearchInObj	図形内検索	FileViewDigitalSignatures	subSearchInObject	F	図形内検索		True	True	large	
+tab	ShtCopyBk	シート バックアップ	AdpStoredProcedureQuerySelect	subSheetCopyBackup	SB	シートバックアップ	アクティブシートをタイムスタンプ付与してコピー	True	True	large	
+tab	grpCellEdit	セル編集	LayoutMenu								False
+tab	Hoganshi	方眼紙	ShowGrid	subMakeHoganshi	H	方眼紙		True	True	large	
+tab	Matrix	表作成	AccessFormDatasheet	subChangeMatrix	MA	表作成		True	True	large	
+tab	DrawOuterBorder	灰外枠線	ActiveXButton	subDrawOuterBorder	DO	灰色外枠線	灰色の枠線のみを引く(既存の罫線は削除)	True	True	large	
+tab	ChangeString	数値→文字列	CalculatedNumber	subChangeString	S	数値→文字列変換		True	True	normal	
+tab	CopyNormal	方眼紙→範囲	PasteNoBorders	subCopyNormalSelect	N	方眼紙→範囲コピー		True	True	normal	
+tab	DelRowWithBlank	空白行削除	WordCloseParaBelow	subDelRowWithBlank	DB	空白セルを含む行を削除		True	True	normal	
+tab	grpBookOpe	ブック操作	NewLocalNotebook								False
+tab	FileRename	ファイル名変更	TableBorderPenColorPicker	subFileRename	RN	ファイル名変更	ファイル名・移動を行う(F12)&#10;元ファイルはoldフォルダに移動する	True	True	large	
+tab	FileBackup	ファイル バックアップ	NewWorkspaceFromArchive	subFileBackup	FB	ファイルバックアップ	oldファイルに退避させ、タイムスタンプを付与(更新日付)	True	True	large	
+tab	OpenLink	格納先オープン	FolderPanePreviewFolder	subOpenLink		格納先オープン	格納先をエクスプローラーで開く&#10;パスをクリップボードにセット	True	True	normal	
+tab	GetLink	格納先取得	FileClose	subGetLink	GL	格納先取得	格納先のパスをクリップボードにセット	True	True	normal	
+tab	GetName	ファイル名取得	NameCreateFromSelection	subGetFileName	GF	ファイル名取得	ファイル名をクリップボードにセット	True	True	normal	
+tab	grpBookOth	他ブック	NewLocalNotebook								False
+tab	MemoOpen	メモファイル作成	AssignmentNotes	subMemoOpen	MM	メモファイル作成		True	True	large	
+tab	ConvMdToHogan	md→Excel	MeetingsToolAppointmentNotes	subConvMdToHogan	md	md→Excel変換	mdファイルをExcel方眼紙形式の新規シートに転記する。	True	True	large	
+tab	BtnBookmark	ブックマーク	BibliographyGallery	subBtnBookmark	bm	ブックマーク	ブックマークに登録したフォルダ/フォイルを開く。	True	True	large	
+tab	grpShapeInsert	図形挿入	NavPaneThumbnailView								False
+tab	AddObjBalBlue	青吹き出し	AppointmentColor2	subAddObjBalBlue	BB	青吹き出し		True	True	normal	
+tab	AddObjBalGreen	緑吹き出し	AppointmentColor3	subAddObjBalGreen	BG	緑吹き出し		True	True	normal	
+tab	AddObjBalRed	赤吹き出し	AppointmentColor1	subAddObjBalRed	BR	赤吹き出し		True	True	normal	
+tab	AddObjSquRed	赤四角	XDDataValidation	subAddObjSquRed	SR	赤四角		True	True	normal	
+tab	AddObjMemo	メモ	FrontPageToggleBookmark	subAddObjMemo	SM	メモ		True	True	normal	
+tab	AddFreeArrow	自由矢印	JotInsertElbowLineSingleArrow	subAddFreeArrow	FA	自由矢印		True	True	normal	
+tab	ChangeBalColor	吹出 色変更	SmartArtGraphicsShapesGiveFeedback	subChangeBalColor	CB	吹き出し色変更	青→赤→緑の順に色を変える	True	True	normal	
+tab	ConectArrowBtShps	カギ線コネクト	VisioAngledConnector	subConectArrowBtShps	CA	カギ線コネクト	選択した2つの図形をカギ線コネクトで繋げる	True	True	normal	
+tab	grpShapeEdit	図形編集	NavPaneThumbnailVi								False
+tab	SetOutline	枠線付与	SlidesPerPage1Slide	subSetOutline	OL	枠線付与	選択中の図形に枠線を付与する	True	True	normal	
+tab	AddNumToShapes	数値一括加算	NumberStyleGallery	subAddNumToShapes	AN	図形内数値一括加算	選択した図形の数値を指定数分だけ加算する	True	True	normal	
+tab	CopyShapeWithIncNum	数値加算複製	CopyAllRules	subCopyShapeWithIncNum	CI	図形内数値加算複製	選択した図形を、図形内数値を加算のうえ複製する	True	True	normal	
+tab	grpOther	その他	MsFormSend								False
+tab	LaunchCP	カーソル操作	AnimationOnClick	subLaunchCP	CO	カーソル操作		True	True	normal	
+tab	ChangeCursorShape	カーソル固定	DrawSelectTool	subChangeCursorShape	CS	カーソル固定	カーソルの形を固定する(再度実行で元に戻す)	True	True	normal	
+tab	SetCustomMenu	右メニュー変換	ComAddInsDialog	subSetCustomMenu	RM	右メニュー変換		True	True	normal	
+tab	Configuration	コンフィグ	FormulaMoreFunctionsMenu	subConfiguration	CF	コンフィグ	管理ファイル開いて、固定値/exportedUI/カスタムメニュー/ホットキーのコンフィグを行う	True	True	normal	
+tab	GetPassword	パスワード取得	AdpPrimaryKey	subGetPassword	PW	パスワード取得		True	True	normal	
+<<<FILE:FixedValue.tsv>>>
+Folder	Main			C:\work\tools\				パス：メインファイル格納先
+File	Main			work.xlsm				ファイル：メインファイル
+Folder	Memo			C:\work\tools\memo\				パス：メモファイル格納先
+File	Memo			memo_yyyyMMdd_HHmmss.xlsx				ファイル：メモファイル
+Folder	Config			C:\work\_config\excel\				パス：configファイル格納先
+File	Config			configuration.xlsm				ファイル：configファイル
+Config	Sheet	FixedValue		FixedValue				シート名：固定値管理シート
+Config	Sheet	CustomMenu		CustomMenu				シート名：カスタムメニュー(セル、シート)
+Config	Sheet	OnKey		OnKey				シート名：ホットキー割当
+Config	Sheet	exportedUI		exportedUI				シート名：exportedUIシート
+exportedUI	ToPath			C:\work\_config\excel\expui\				exportedUIファイルの格納先
+exportedUI	Name			xlsxCustom_				exportedUIファイル名の接頭辞
+Password	Key			SAP				パスワード：「パスワード取得」の対象指定(キー2)
+Password	SAP			SAPPASS				パスワード：SAP Logon用
+Password	Login			LOGONPASS				パスワード：Windows ログイン用
+CurOpe	X			800	1100			カーソル操作：X座標(奇数回、偶数回)
+CurOpe	Y			450	450			カーソル操作：Y座標(奇数回、偶数回)
+CurOpe	Time			00:05:00				カーソル操作：インターバル
+CurOpe	Count			60	tmp	1	2	カーソル操作：回数 (保管場所(Sheet,Row,Column))
+Bookmark	1			C:\work\tools\memo	メモファイル	Folder		ブックマーク(リンク,表示名)：メモファイル格納先
+Bookmark	2			C:\work\tools\作業.xlsx	作業.xlsx	File		ブックマーク(リンク,表示名)：メインファイル
+Bookmark	3			C:\work\tools\tdmk\ExcelTestDataGenerator_v1.1.xlsm	テストデータメーカー	File		ブックマーク(リンク,表示名)：テストデータメーカー
+Bookmark	4							ブックマーク(リンク,表示名)：
+Bookmark	5							ブックマーク(リンク,表示名)：
+Bookmark	6							ブックマーク(リンク,表示名)：
+Bookmark	7							ブックマーク(リンク,表示名)：
+Bookmark	8							ブックマーク(リンク,表示名)：
+Bookmark	9							ブックマーク(リンク,表示名)：
+Bookmark	10							ブックマーク(リンク,表示名)：
+Config	Header	FixedValue		キー1;キー2;キー3;キー4;値1;値2;値3;値4;内容説明/備考	4			Configヘッダ、キー数：固定値
+Config	Header	CustomMenu		Type;Group;Category;Caption;Code;FaceId;OnAction;BeginGroup	4			Configヘッダ、キー数：カスタムメニュー
+Config	Header	OnKey		Ctrl ^;Shift +;Alt %;Key;OnAction;備考	4			Configヘッダ、キー数：ホットキー
+Config	Header	exportedUI		Type;id;label;imageMso;onAction;keytip;screentip;supertip;showLabel;showImage;size;autoScale	3			Configヘッダ、キー数：exportedUI
+Config	Checkbox	FixedValue						
+Config	Checkbox	CustomMenu		8				
+Config	Checkbox	OnKey		1;2;3				
+Config	Checkbox	exportedUI		9;10;12				
+<<<FILE:OnKey.tsv>>>
+False	False	False	F1		F1ヘルプ無効
+False	True	False	F2		メモ(標準)無効
+True	False	False	F2		印刷無効
+False	False	False	F11		グラフ作成無効
+True	False	False	E	subEnd	フラッシュフィル無効
+True	True	False	F	subSearchInObject	図形内検索
+True	False	False	M	subMemoOpen	メモファイルを開く
+True	True	False	M	subSetCustomMenu	カスタムメニュー適用
+True	False	False	W	subGetPassword	パスワードをコピー
+True	False	False	L	subGetLink	格納先を取得
+True	True	False	C	subCopyInSelection	テキストコピー
