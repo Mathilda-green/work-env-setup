@@ -5,7 +5,7 @@ Option Explicit
 ' work.xlsm 自動構築セットアップ用モジュール（subInitialSetup から無人実行）
 ' ==============================================================================
 
-Private Const WORK_FILE_PATH   As String = "C:\work\work.xlsm"
+Private Const WORK_FILE_PATH   As String = "C:\work\tools\work.xlsm"
 Private Const WORK_BAS_DIR     As String = "C:\work\_config\excel\bas\"
 Private Const PJ_BASE_DIR      As String = "C:\work\pj\"
 Private Const DEFAULT_FONT     As String = "Meiryo UI"
@@ -66,22 +66,26 @@ Public Sub subGenerateWorkFile(Optional ByVal closeAfterSave As Boolean = True)
     BuildArchiveSheet wb.Worksheets("_Archive")
 
     ' 3. workファイルに必要な .bas を既存関数 ImportBas で一括インポート
-    importedCount = ImportBas(wb, WORK_BAS_DIR, "*.bas", "WrkSetup")
+    importedCount = ImportBas(wb, WORK_BAS_DIR, "*Wrk*.bas", "WrkSetup")
 
     ' 4. ThisWorkbook / 各シートへ軽量イベントコードを注入（Worksheet_Change不使用）
     InjectWorkbookAndSheetEvents wb
-
-    ' 5. 初期表示シートを Task にして保存
+    
+    ' 5. 初期表示シートを Task にして保存（ここでブック名を work.xlsm に確定）
     wb.Worksheets("Task").Activate
     wb.Worksheets("Task").Range("B1").Select
 
     Application.Calculation = xlCalculationAutomatic
     wb.SaveAs fileName:=WORK_FILE_PATH, FileFormat:=xlOpenXMLWorkbookMacroEnabled
 
+    ' 6. ブック名確定後に自ブック(work.xlsm)のマクロを明示的にボタンへ紐づけて再保存
+    BindWorkButtonMacros wb
+    wb.Save
+
     If closeAfterSave Then
         wb.Close SaveChanges:=False
     End If
-
+    
     Application.ScreenUpdating = prevScreen
     Application.DisplayAlerts = prevAlerts
     Application.EnableEvents = prevEvents

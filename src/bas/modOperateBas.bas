@@ -145,22 +145,22 @@ Private Sub subExportAllBas()
     '*--- configuration.xlsm
     On Error Resume Next
     Set CfgBook = Workbooks(CfgName)
-    On Error GoTo 0
     If CfgBook Is Nothing Then
        Set CfgBook = Workbooks.Open(JoinPath(CfgPath, CfgName))
        flgOpenCfg = True
     End If
+    On Error GoTo 0
     cntCfg = ExportBas(CfgBook, ToPath, "*Cfg*")
     If flgOpenCfg Then CfgBook.Close
     
     '*--- work.xlsm
     On Error Resume Next
     Set WrkBook = Workbooks(WrkName)
-    On Error GoTo 0
     If WrkBook Is Nothing Then
        Set WrkBook = Workbooks.Open(JoinPath(WrkPath, WrkName))
        flgOpenWrk = True
     End If
+    On Error GoTo 0
     cntWrk = ExportBas(WrkBook, ToPath, "*Wrk*")
     If flgOpenWrk Then WrkBook.Close SaveChanges:=False
     
